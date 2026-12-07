@@ -637,9 +637,15 @@ const webhookHandler = defineHandler<YamlWebhook, Schemas['WebhookEndpointDto'],
 // but a group can legitimately have none, so we add | null.
 // managedBy is a mutation signal (provenance), not declarative state —
 // snapshots should ignore it the same way the Monitor handler does.
-type ResourceGroupSnapshotBase = Required<Omit<Schemas['UpdateResourceGroupRequest'], 'managedBy'>>
+// defaultAlertChannels is the API's deprecated alias of alertChannelIds.
+type ResourceGroupSnapshotBase = Required<Omit<Schemas['UpdateResourceGroupRequest'], 'managedBy' | 'defaultAlertChannels'>>
 type ResourceGroupSnapshot = Omit<ResourceGroupSnapshotBase, 'defaultRetryStrategy'> & {
   defaultRetryStrategy: ResourceGroupSnapshotBase['defaultRetryStrategy'] | null
+}
+
+function groupChannelIds(api: Schemas['ResourceGroupDto']): string[] | null {
+  const ids = api.alertChannelIds ?? api.defaultAlertChannels
+  return ids ? sortedIds(nonNullStrings(ids)) : null
 }
 
 const resourceGroupHandler = defineHandler<YamlResourceGroup, Schemas['ResourceGroupDto'], ResourceGroupSnapshot>({
@@ -663,9 +669,9 @@ const resourceGroupHandler = defineHandler<YamlResourceGroup, Schemas['ResourceG
       ? sortedIds(yaml.defaultRegions)
       : (api.defaultRegions ? sortedIds(nonNullStrings(api.defaultRegions)) : null),
     defaultRetryStrategy: yaml.defaultRetryStrategy ?? api.defaultRetryStrategy ?? null,
-    defaultAlertChannels: yaml.defaultAlertChannels !== undefined
+    alertChannelIds: yaml.defaultAlertChannels !== undefined
       ? sortedIds(yaml.defaultAlertChannels.map((n) => refs.resolve('alertChannels', n) ?? n))
-      : (api.defaultAlertChannels ? sortedIds(nonNullStrings(api.defaultAlertChannels)) : null),
+      : groupChannelIds(api),
     defaultEnvironmentId: yaml.defaultEnvironment !== undefined
       ? (refs.resolve('environments', yaml.defaultEnvironment) ?? null)
       : (api.defaultEnvironmentId ?? null),
@@ -682,7 +688,7 @@ const resourceGroupHandler = defineHandler<YamlResourceGroup, Schemas['ResourceG
     defaultFrequency: api.defaultFrequency ?? null,
     defaultRegions: api.defaultRegions ? sortedIds(nonNullStrings(api.defaultRegions)) : null,
     defaultRetryStrategy: api.defaultRetryStrategy ?? null,
-    defaultAlertChannels: api.defaultAlertChannels ? sortedIds(nonNullStrings(api.defaultAlertChannels)) : null,
+    alertChannelIds: groupChannelIds(api),
     defaultEnvironmentId: api.defaultEnvironmentId ?? null,
     healthThresholdType: api.healthThresholdType ?? null,
     healthThresholdValue: api.healthThresholdValue ?? null,

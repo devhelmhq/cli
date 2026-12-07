@@ -79,7 +79,7 @@ const API_ONLY_FIELDS: Record<string, string[]> = {
   alertChannel: ['managedBy'],
   notificationPolicy: [],
   resourceGroup: [
-    'managedBy', 'alertPolicyId', 'defaultEnvironmentId',
+    'managedBy', 'alertPolicyId', 'alertChannelIds', 'defaultEnvironmentId',
   ],
   // Update-only page settings managed outside devhelm.yml: `emailSignIn` /
   // `clearEmailSignIn` (end-user sign-in method), `ssoRoutingMode` (SSO routing
