@@ -35,6 +35,7 @@ const ErrorResponse = z
     resetsAt: z.string().nullish(),
     plan: z.string().nullish(),
     upgradeUrl: z.string().nullish(),
+    requiredPlan: z.string().nullish(),
     canRaise: z.string().nullish(),
     owner: z.string().nullish(),
     required: z.string().nullish(),
@@ -235,6 +236,7 @@ const CreateAlertChannelRequest = z
     managedBy: z
       .enum(["DASHBOARD", "CLI", "TERRAFORM", "MCP", "API", "GIT"])
       .nullish(),
+    enabled: z.boolean().nullish(),
   })
   .strict();
 const UpdateDatadogChannelConfig = z
