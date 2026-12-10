@@ -50,7 +50,8 @@ export const fieldDescriptions: Record<string, Record<string, string>> =
   },
   "CreateAlertChannelRequest": {
     "name": "Human-readable name for this alert channel",
-    "managedBy": "Source creating this channel: DASHBOARD, GIT, TERRAFORM, MCP or API (CLI = GIT until 2027-01-31). Defaults to API when omitted."
+    "managedBy": "Source creating this channel: DASHBOARD, GIT, TERRAFORM, MCP or API (CLI = GIT until 2027-01-31). Defaults to API when omitted.",
+    "enabled": "Whether this channel is enabled and receives alerts (default: true)"
   },
   "UpdateAlertChannelRequest": {
     "name": "New channel name (full replacement, not partial update)",

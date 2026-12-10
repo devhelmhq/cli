@@ -10,6 +10,7 @@
 | `name` | string | ✓ |  | Human-readable name for this alert channel |
 | `config` | any | ✓ |  |  |
 | `managedBy` | "DASHBOARD" \| "CLI" \| "TERRAFORM" \| "MCP" \| "API" \| "GIT" |  | ✓ | Source creating this channel: DASHBOARD, GIT, TERRAFORM, MCP or API (CLI = GIT until 2027-01-31). Defaults to API when omitted. |
+| `enabled` | boolean |  | ✓ | Whether this channel is enabled and receives alerts (default: true) |
 
 ## `UpdateAlertChannelRequest`
 
