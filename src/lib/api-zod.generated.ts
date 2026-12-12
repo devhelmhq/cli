@@ -2672,6 +2672,7 @@ const EntitlementDto = z
     value: z.number().int(),
     defaultValue: z.number().int(),
     overridden: z.boolean(),
+    afterTrialValue: z.number().int().nullish(),
   })
   .passthrough();
 const PlanInfo = z
