@@ -57,6 +57,7 @@
 | `componentCount` | integer (int32) |  | ✓ |  |
 | `subscriberCount` | integer (int64) |  | ✓ |  |
 | `overallStatus` | string |  | ✓ |  |
+| `notMonitored` | boolean |  | ✓ | True when every component counted in the overall status is not monitored; absent otherwise |
 | `openIncident` | any |  | ✓ |  |
 | `managedBy` | string |  | ✓ | Source that created/owns this status page: DASHBOARD, GIT, TERRAFORM, MCP or API. Null on pages created before this attribution column existed. |
 | `subscriberChannels` | string[] | ✓ |  | Channels visitors can subscribe with on the public page (EMAIL, TEAMS, WEBHOOK) |

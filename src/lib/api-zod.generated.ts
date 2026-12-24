@@ -3954,6 +3954,7 @@ const StatusPageDto = z
     componentCount: z.number().int().nullish(),
     subscriberCount: z.number().int().nullish(),
     overallStatus: z.string().nullish(),
+    notMonitored: z.boolean().nullish(),
     openIncident: StatusPageOpenIncidentSummaryDto.nullish(),
     managedBy: z.string().nullish(),
     subscriberChannels: z.array(z.string()),
@@ -6145,6 +6146,7 @@ const StatusPageComponentDto = z
     serviceSlug: z.string().nullish(),
     serviceName: z.string().nullish(),
     currentStatus: z.string(),
+    notMonitored: z.boolean().nullish(),
     overrideStatus: z.string().nullish(),
     overrideReason: z.string().nullish(),
     overrideExpiresAt: z.string().datetime({ offset: true }).nullish(),
@@ -6174,6 +6176,7 @@ const StatusPageComponentGroupDto = z
     audienceRestricted: z.boolean().optional().default(false),
     components: z.array(StatusPageComponentDto).nullish(),
     status: z.string().optional().default("OPERATIONAL"),
+    notMonitored: z.boolean().nullish(),
     componentCount: z.number().int().optional().default(0),
     createdAt: z.string().datetime({ offset: true }),
     updatedAt: z.string().datetime({ offset: true }),
@@ -6236,6 +6239,7 @@ const StatusPageEndUserDto = z
     createdAt: z.string().datetime({ offset: true }),
     source: z.string(),
     ssoConnection: SsoConnectionDto.nullish(),
+    inviteSent: z.boolean().nullish(),
   })
   .passthrough();
 const SingleValueResponseStatusPageEndUserDto = z
@@ -6568,6 +6572,7 @@ const StatusPageVisibilityChangePreviewDto = z
     convertedSubscribers: z.number().int(),
     invitedEndUsers: z.number().int(),
     droppedUnconfirmed: z.number().int(),
+    convertedWithoutSso: z.number().int().nullish(),
   })
   .passthrough();
 const SingleValueResponseStatusPageVisibilityChangePreviewDto = z
