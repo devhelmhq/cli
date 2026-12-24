@@ -48,6 +48,7 @@
 | `serviceSlug` | string |  | ✓ | Slug of the subscribed catalog service (denormalized for display) |
 | `serviceName` | string |  | ✓ | Display name of the subscribed catalog service (denormalized for display) |
 | `currentStatus` | string | ✓ |  | Effective display status (incident > active override > binding) |
+| `notMonitored` | boolean |  | ✓ | True when the component's monitor is paused, so currentStatus says nothing; absent otherwise |
 | `overrideStatus` | string |  | ✓ | Active timed override status; null when unset or expired |
 | `overrideReason` | string |  | ✓ | Optional operator reason for the active override |
 | `overrideExpiresAt` | string (date-time) |  | ✓ | When the active override expires; null when it lasts until cleared or none is active |

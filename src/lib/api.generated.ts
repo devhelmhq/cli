@@ -15840,6 +15840,8 @@ export interface components {
              * @enum {string}
              */
             currentStatus: "OPERATIONAL" | "DEGRADED_PERFORMANCE" | "PARTIAL_OUTAGE" | "MAJOR_OUTAGE" | "UNDER_MAINTENANCE";
+            /** @description True when the component's monitor is paused, so currentStatus says nothing; absent otherwise */
+            notMonitored?: boolean | null;
             /**
              * @description Active timed override status; null when unset or expired
              * @enum {string|null}
@@ -15899,6 +15901,8 @@ export interface components {
              * @enum {string}
              */
             status: "OPERATIONAL" | "DEGRADED_PERFORMANCE" | "PARTIAL_OUTAGE" | "MAJOR_OUTAGE" | "UNDER_MAINTENANCE";
+            /** @description True when every component in the group is not monitored, so status says nothing; absent otherwise */
+            notMonitored?: boolean | null;
             /**
              * Format: int32
              * @description Number of components in the group (default: 0)
@@ -15967,6 +15971,8 @@ export interface components {
             subscriberCount?: number | null;
             /** @enum {string|null} */
             overallStatus?: "OPERATIONAL" | "DEGRADED_PERFORMANCE" | "PARTIAL_OUTAGE" | "MAJOR_OUTAGE" | "UNDER_MAINTENANCE" | null;
+            /** @description True when every component counted in the overall status is not monitored; absent otherwise */
+            notMonitored?: boolean | null;
             openIncident?: components["schemas"]["StatusPageOpenIncidentSummaryDto"] | null;
             /**
              * @description Source that created/owns this status page: DASHBOARD, GIT, TERRAFORM, MCP or API. Null on pages created before this attribution column existed.
@@ -16073,6 +16079,8 @@ export interface components {
              */
             source: "SSO" | "INVITED" | "SUBSCRIBER";
             ssoConnection?: components["schemas"]["SsoConnectionDto"] | null;
+            /** @description Whether an invite was ever sent to the person */
+            inviteSent?: boolean | null;
         };
         StatusPageEndUserInviteDto: {
             /**
@@ -16768,7 +16776,7 @@ export interface components {
         StatusPageVisibilityChangePreviewDto: {
             /**
              * Format: int32
-             * @description Email subscribers that become invited end users
+             * @description Email subscribers that become end users
              */
             convertedSubscribers: number;
             /**
@@ -16781,6 +16789,11 @@ export interface components {
              * @description Unconfirmed sign-ups that are dropped
              */
             droppedUnconfirmed: number;
+            /**
+             * Format: int32
+             * @description Converted subscribers whose email domain no SSO connection signs in
+             */
+            convertedWithoutSso?: number | null;
         };
         StreamingResponseBody: Record<string, never>;
         /** @description Environment associated with this monitor; null when unassigned */

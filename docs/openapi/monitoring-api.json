@@ -97300,6 +97300,11 @@
               "UNDER_MAINTENANCE"
             ]
           },
+          "notMonitored": {
+            "type": "boolean",
+            "description": "True when the component's monitor is paused, so currentStatus says nothing; absent otherwise",
+            "nullable": true
+          },
           "overrideStatus": {
             "type": "string",
             "description": "Active timed override status; null when unset or expired",
@@ -97425,6 +97430,11 @@
               "UNDER_MAINTENANCE"
             ],
             "default": "OPERATIONAL"
+          },
+          "notMonitored": {
+            "type": "boolean",
+            "description": "True when every component in the group is not monitored, so status says nothing; absent otherwise",
+            "nullable": true
           },
           "componentCount": {
             "type": "integer",
@@ -97627,6 +97637,11 @@
               "MAJOR_OUTAGE",
               "UNDER_MAINTENANCE"
             ]
+          },
+          "notMonitored": {
+            "type": "boolean",
+            "description": "True when every component counted in the overall status is not monitored; absent otherwise",
+            "nullable": true
           },
           "openIncident": {
             "nullable": true,
@@ -97859,6 +97874,11 @@
                 "$ref": "#/components/schemas/SsoConnectionDto"
               }
             ]
+          },
+          "inviteSent": {
+            "type": "boolean",
+            "description": "Whether an invite was ever sent to the person",
+            "nullable": true
           }
         }
       },
@@ -99862,7 +99882,7 @@
         "properties": {
           "convertedSubscribers": {
             "type": "integer",
-            "description": "Email subscribers that become invited end users",
+            "description": "Email subscribers that become end users",
             "format": "int32"
           },
           "invitedEndUsers": {
@@ -99874,6 +99894,12 @@
             "type": "integer",
             "description": "Unconfirmed sign-ups that are dropped",
             "format": "int32"
+          },
+          "convertedWithoutSso": {
+            "type": "integer",
+            "description": "Converted subscribers whose email domain no SSO connection signs in",
+            "format": "int32",
+            "nullable": true
           }
         },
         "required": [
