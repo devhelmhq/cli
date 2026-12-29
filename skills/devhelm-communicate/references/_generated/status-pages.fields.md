@@ -57,11 +57,13 @@
 | `componentCount` | integer (int32) |  | ✓ |  |
 | `subscriberCount` | integer (int64) |  | ✓ |  |
 | `overallStatus` | string |  | ✓ |  |
+| `notMonitored` | boolean |  | ✓ | True when every component counted in the overall status is not monitored; absent otherwise |
 | `openIncident` | any |  | ✓ |  |
 | `managedBy` | string |  | ✓ | Source that created/owns this status page: DASHBOARD, GIT, TERRAFORM, MCP or API. Null on pages created before this attribution column existed. |
 | `subscriberChannels` | string[] | ✓ |  | Channels visitors can subscribe with on the public page (EMAIL, TEAMS, WEBHOOK) |
 | `unresolvedReminderMinutes` | integer (int32) |  | ✓ | Minutes without an update before the team is reminded; null when reminders are off |
 | `emailSender` | StatusPageEmailSenderDto | ✓ |  |  |
+| `searchIndexingAllowed` | boolean |  | ✓ | Whether the page may appear in search; false keeps it hidden whatever noIndex is |
 | `createdAt` | string (date-time) | ✓ |  |  |
 | `updatedAt` | string (date-time) | ✓ |  |  |
 
