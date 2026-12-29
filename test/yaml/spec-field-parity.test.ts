@@ -276,6 +276,8 @@ const SNAPSHOT_COMPONENT_DTO_ONLY = [
   'overrideActor', 'overrideExpiresAt', 'overrideReason', 'overrideStatus',
   // Derived from which audiences hold the component. Not desired YAML state.
   'audienceRestricted',
+  // Server-computed: the component's monitor is paused. Not desired YAML state.
+  'notMonitored',
 ]
 
 const SNAPSHOT_GROUP_FIELDS = ['name', 'description', 'defaultOpen']
@@ -287,6 +289,8 @@ const SNAPSHOT_GROUP_DTO_ONLY = [
   'status', 'componentCount',
   // Derived from which audiences hold the group. Not desired YAML state.
   'audienceRestricted',
+  // Server-computed: every component in the group is not monitored. Not desired YAML state.
+  'notMonitored',
 ]
 
 describe('Snapshot ↔ DTO field parity', () => {
